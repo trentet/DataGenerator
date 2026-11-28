@@ -1,6 +1,6 @@
 # DataGenerator: specification and trace
 
-Status: requirements, test cases and code, committed in that order. Requirements first, test cases next, code last, each in its own commit, so the order check of the trace tool can prove the order from history.
+Status: requirements, test cases and code, committed in that order. Until the trace check can read his words from the private record (id plus SHA-256), it reports record and quote gaps here, and the CI workflow, the pre-push hook and TC-DG-07 fail. Requirements first, test cases next, code last, each in its own commit, so the order check of the trace tool can prove the order from history.
 
 The trace tool is helm-toolbox `tools/requirements-as-specs/trace/trace.py` (its own spec is `SPEC.md` beside it). Run it on a full clone of this repository:
 
@@ -10,17 +10,17 @@ python trace.py --repo <this clone> --json out.json
 
 ## Requirements
 
-Each requirement is one whole sentence of his, listed with its source in `spec/trace.json`. The record entries there hold his whole message, where it is saved, and its SHA-256. They are byte-for-byte the entries helm-toolbox's trace.json holds (copied by code); MESSAGE 239 and 243 are checked against the Drive record of his messages with `--drive-record`, and the 28 Nov 07:39:29 UTC message was compared with the server's copy of it.
+Each requirement is one whole sentence of his. This repository is public, so his words are not written here: `spec/trace.json` names each sentence by its source message id and the SHA-256 of the sentence, and each record entry by its id, time, where it is saved (private) and the SHA-256 of his whole message. The trace check reads the text from the private record.
 
-| Id | Source | His sentence starts |
+| Id | Source | SHA-256 of his sentence (first 16) |
 |----|----|----|
-| DG-R01 | cmsg_014sRMa7YCd1Su9e2oYFRLuiEnX2jcHqaA9S464N7bmHzA, 27 Nov 2026 22:42:01 UTC, helm-dev | "It is unacceptable for any repository that we have anywhere to not have an end to end and complete specification document ..." |
-| DG-R02 | same | "So this must be fixed across every repository that we have ..." |
-| DG-R03 | cmsg_01NaNcKrc2fAuZ7CC9FRxm2aMJkhEJoPggBQvi664NnP2G, 28 Nov 2026 07:39:29 UTC, rules | "I mean, it’s a general concept across every single repository that we have ..." |
-| DG-R04 | same | "That means that if there’s a single line of code in an entire code base ..." |
-| DG-R05 | HISMSG-239 (Drive 1i2sKKLDsED3ATd38fZ7I-fu59Z77sfkv, MESSAGE 239, 14 Nov 2026 11:15 AM CST) | "By the way, there is an expectation that there’s like an actual specification document ..." |
-| DG-R06 | cmsg_01NaNcKrc2fAuZ7CC9FRxm2aEV5R7tVhbt1YyWPn2TxMWz, 28 Nov 2026 01:26:29 UTC, rules | "In fact, I would even say that the test cases are required to be written before the actual code ..." |
-| DG-R07 | HISMSG-243 (same file, MESSAGE 243, 14 Nov 2026 12:41 PM CST) | "It’s unacceptable for there to be any any single requirement or specification that does not have test cases ..." |
+| DG-R01 | cmsg_014sRMa7YCd1Su9e2oYFRLuiEnX2jcHqaA9S464N7bmHzA | 78bc1c5cd077ecc9 |
+| DG-R02 | cmsg_014sRMa7YCd1Su9e2oYFRLuiEnX2jcHqaA9S464N7bmHzA | 0ec9e574ac14aa9d |
+| DG-R03 | cmsg_01NaNcKrc2fAuZ7CC9FRxm2aMJkhEJoPggBQvi664NnP2G | 9b08af644ae1ca69 |
+| DG-R04 | cmsg_01NaNcKrc2fAuZ7CC9FRxm2aMJkhEJoPggBQvi664NnP2G | 36df3c9da419df7d |
+| DG-R05 | HISMSG-239 | 1ef5dc840a287372 |
+| DG-R06 | cmsg_01NaNcKrc2fAuZ7CC9FRxm2aEV5R7tVhbt1YyWPn2TxMWz | 4082a4a32c8a9e1d |
+| DG-R07 | HISMSG-243 | 96741c508f7eadde |
 
 ### My readings (mine, not his words)
 
