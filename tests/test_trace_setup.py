@@ -2,7 +2,8 @@
 """Tests for the trace setup of this repository (SPEC.md, spec/trace.json, TC-DG-01 to TC-DG-07).
 
 Run: HELM_TRACE_PY=<helm-toolbox>/tools/requirements-as-specs/trace/trace.py python -m unittest discover -s tests -v
-on a full clone (the trace check reads the whole history).
+on a full clone (the trace check reads the whole history). His words are proved against the private record,
+HELM_TRACE_RECORD or else <helm-toolbox>/records/his-messages.jsonl.
 """
 import hashlib
 import json
@@ -29,6 +30,14 @@ def trace_py():
     return str(Path(path).resolve())
 
 
+def record_path():
+    """The private copy of his messages the check proves references against."""
+    path = os.environ.get("HELM_TRACE_RECORD") or str(Path(trace_py()).parents[3] / "records" / "his-messages.jsonl")
+    if not Path(path).is_file():
+        raise AssertionError("no private record of his messages at %r (set HELM_TRACE_RECORD)" % path)
+    return str(Path(path).resolve())
+
+
 def git(cwd, *args):
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8", check=True)
 
@@ -36,7 +45,8 @@ def git(cwd, *args):
 def run_trace(repo, rev="HEAD"):
     out = Path(tempfile.mkdtemp(prefix="dg-trace-")) / "out.json"
     try:
-        p = subprocess.run([sys.executable, trace_py(), "--repo", str(repo), "--rev", rev, "--json", str(out)],
+        p = subprocess.run([sys.executable, "-I", trace_py(), "--repo", str(repo), "--rev", rev, "--record",
+                            record_path(), "--json", str(out)],
                            capture_output=True, text=True, encoding="utf-8")
         return p, json.loads(out.read_text(encoding="utf-8"))
     finally:
@@ -50,11 +60,14 @@ def held_files():
     return {m.group(1) for m in re.finditer(r"^\|\s*([^|\s]+\.[A-Za-z0-9]+)\s*\|", section, re.M)}
 
 
-def run_hook(cwd, sha, env_trace):
+def run_hook(cwd, sha, env_trace, env_record=None):
     env = dict(os.environ)
     env.pop("HELM_TRACE_PY", None)
+    env.pop("HELM_TRACE_RECORD", None)
     if env_trace is not None:
         env["HELM_TRACE_PY"] = env_trace
+    if env_record is not None:
+        env["HELM_TRACE_RECORD"] = env_record
     line = "refs/heads/t %s refs/heads/t %s\n" % (sha, ZERO)
     return subprocess.run(["sh", str(HOOK), "origin", "https://example.invalid/r"], cwd=cwd, input=line,
                           capture_output=True, text=True, encoding="utf-8", env=env)
@@ -124,7 +137,8 @@ class TraceSetup(unittest.TestCase):
         self.assertIn("TRACE PASS", p.stdout)
 
     def test_dg04_hook_refuses_when_check_missing(self):
-        """TC-DG-04: no trace check to run (unset, or a path that is not a file): the push is refused."""
+        """TC-DG-04: no trace check to run (unset, or a path that is not a file), or no private record of his
+        messages: the push is refused."""
         r = TempRepo(self)
         r.commit({"trace.json": piece([])})
         r.commit({"trace.json": piece([TEST_A]), "t_test.py": "# trace: TC-A\nassert True\n"})
@@ -133,6 +147,9 @@ class TraceSetup(unittest.TestCase):
             p = run_hook(r.dir, sha, env_trace)
             self.assertNotEqual(p.returncode, 0, repr(env_trace))
             self.assertIn("HELM_TRACE_PY", p.stdout + p.stderr)
+        p = run_hook(r.dir, sha, trace_py(), str(r.dir / "no-such-record.jsonl"))
+        self.assertNotEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("HELM_TRACE_RECORD", p.stdout + p.stderr)
 
     def test_dg03_hook_lets_branch_deletion_through(self):
         """TC-DG-03: a deleted ref pushes no commit, so nothing fails and the hook exits 0."""
@@ -151,7 +168,8 @@ class TraceSetup(unittest.TestCase):
         self.assertIn("ref: main", text)
         self.assertIn("token: ${{ secrets.HELM_TOOLBOX_TOKEN }}", text)
         self.assertIn("python3 -m unittest discover -s tests -v", text)
-        self.assertRegex(text, r"trace\.py --repo \. --json ")
+        self.assertRegex(text, r"python3 -I \.helm-toolbox/tools/requirements-as-specs/trace/trace\.py --repo \. "
+                               r"--record \.helm-toolbox/records/his-messages\.jsonl --json ")
         lines = text.split("\n")
         start = next(i for i, l in enumerate(lines) if l.strip() == "- name: Secret for the private helm-toolbox repository")
         run_at = next(i for i in range(start, len(lines)) if lines[i].strip() == "run: |")
@@ -179,7 +197,8 @@ class TraceSetup(unittest.TestCase):
 
     def test_dg07_only_held_lines_are_gaps(self):
         """TC-DG-07: at HEAD the only gaps are UNTRACED lines in held files: no ORDER gap, every requirement named by
-        a test case, every quote in its source."""
+        a test case, every reference proved against the private record, no full text of his words in this public
+        repository."""
         p, out = run_trace(REPO)
         held = held_files()
         for g in out["gaps"]:

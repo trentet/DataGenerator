@@ -4,72 +4,95 @@
    "id": "cmsg_014sRMa7YCd1Su9e2oYFRLuiEnX2jcHqaA9S464N7bmHzA",
    "at": "2026-11-27T22:42:01Z",
    "where": "duet:chan_014sRMa7YCd1Su9e2oYFRLui (helm-dev)",
-   "sha256": "14d578f07957ff307d31302f51ec723f47e558605b27f388d8aeee0b245af25f",
-   "note": "Text withheld: this repository is public. His whole message is in the private record named by 'where'; sha256 is of that text."
+   "sha256": "14d578f07957ff307d31302f51ec723f47e558605b27f388d8aeee0b245af25f"
   },
   {
    "id": "cmsg_01NaNcKrc2fAuZ7CC9FRxm2aMJkhEJoPggBQvi664NnP2G",
    "at": "2026-11-28T07:39:29Z",
    "where": "duet:chan_01NaNcKrc2fAuZ7CC9FRxm2a (rules)",
-   "sha256": "9f505b37819d4e47e08c8d43818acd72934ccd40ae58a8d4d20a4d6dd67d142c",
-   "note": "Text withheld: this repository is public. His whole message is in the private record named by 'where'; sha256 is of that text."
+   "sha256": "9f505b37819d4e47e08c8d43818acd72934ccd40ae58a8d4d20a4d6dd67d142c"
   },
   {
    "id": "cmsg_01NaNcKrc2fAuZ7CC9FRxm2aEV5R7tVhbt1YyWPn2TxMWz",
    "at": "2026-11-28T01:26:29Z",
    "where": "duet:chan_01NaNcKrc2fAuZ7CC9FRxm2a (rules)",
-   "sha256": "9d84503a034f805856bc7b7e068755aa960f0dd276796a3cc77c9835d28acdbd",
-   "note": "Text withheld: this repository is public. His whole message is in the private record named by 'where'; sha256 is of that text."
+   "sha256": "9d84503a034f805856bc7b7e068755aa960f0dd276796a3cc77c9835d28acdbd"
   },
   {
    "id": "HISMSG-239",
    "at": "Sat 14 Nov 2026 11:15 AM CST",
    "where": "drive:1i2sKKLDsED3ATd38fZ7I-fu59Z77sfkv#MESSAGE 239",
-   "sha256": "35ef427fdb745c4af9b0eb0a6f8e1f0caf7230ea1d8b50747ed431af7dfc5e51",
-   "note": "Text withheld: this repository is public. His whole message is in the private record named by 'where'; sha256 is of that text."
+   "sha256": "35ef427fdb745c4af9b0eb0a6f8e1f0caf7230ea1d8b50747ed431af7dfc5e51"
   },
   {
    "id": "HISMSG-243",
    "at": "Sat 14 Nov 2026 12:41 PM CST",
    "where": "drive:1i2sKKLDsED3ATd38fZ7I-fu59Z77sfkv#MESSAGE 243",
-   "sha256": "f53d01dac832969b23bac933988c30d6a396726b0cd9f9be5090421747178569",
-   "note": "Text withheld: this repository is public. His whole message is in the private record named by 'where'; sha256 is of that text."
+   "sha256": "f53d01dac832969b23bac933988c30d6a396726b0cd9f9be5090421747178569"
   }
  ],
  "requirements": [
   {
    "id": "DG-R01",
    "source": "cmsg_014sRMa7YCd1Su9e2oYFRLuiEnX2jcHqaA9S464N7bmHzA",
+   "quote_span": [
+    0,
+    244
+   ],
    "quote_sha256": "78bc1c5cd077ecc9b73c4c50c462c94cb549314b727e5d82caf9f8ed113919a8"
   },
   {
    "id": "DG-R02",
    "source": "cmsg_014sRMa7YCd1Su9e2oYFRLuiEnX2jcHqaA9S464N7bmHzA",
+   "quote_span": [
+    361,
+    603
+   ],
    "quote_sha256": "0ec9e574ac14aa9d68ecc1889931e82ff70b241884660fcc1f996a0d185f1c1a"
   },
   {
    "id": "DG-R03",
    "source": "cmsg_01NaNcKrc2fAuZ7CC9FRxm2aMJkhEJoPggBQvi664NnP2G",
+   "quote_span": [
+    0,
+    184
+   ],
    "quote_sha256": "9b08af644ae1ca69e80f6a3bce8c069b09cb274726246b8748ede50238c34a78"
   },
   {
    "id": "DG-R04",
    "source": "cmsg_01NaNcKrc2fAuZ7CC9FRxm2aMJkhEJoPggBQvi664NnP2G",
+   "quote_span": [
+    185,
+    677
+   ],
    "quote_sha256": "36df3c9da419df7dcc068554a5b231e13cda2e752d4b30b28ac411fd0fd7164e"
   },
   {
    "id": "DG-R05",
    "source": "HISMSG-239",
+   "quote_span": [
+    0,
+    285
+   ],
    "quote_sha256": "1ef5dc840a287372e2154e0a63f476162ef341390e9921d1328b59ae68c04887"
   },
   {
    "id": "DG-R06",
    "source": "cmsg_01NaNcKrc2fAuZ7CC9FRxm2aEV5R7tVhbt1YyWPn2TxMWz",
+   "quote_span": [
+    2062,
+    3400
+   ],
    "quote_sha256": "4082a4a32c8a9e1dd4890ce531d35cbd74b3d8bf57964979e358c0e330525c2f"
   },
   {
    "id": "DG-R07",
    "source": "HISMSG-243",
+   "quote_span": [
+    0,
+    127
+   ],
    "quote_sha256": "96741c508f7eadde01ae6ccead6076cd90047240351015f6e3e60a869fb6e67f"
   }
  ],
@@ -165,7 +188,7 @@
     "DG-R02"
    ],
    "file": "tests/test_trace_setup.py",
-   "expected": "HELM_TRACE_PY unset, empty, or not a file: the hook exits non-zero and names HELM_TRACE_PY."
+   "expected": "HELM_TRACE_PY unset, empty, or not a file, or HELM_TRACE_RECORD not a file: the hook exits non-zero and names the variable."
   },
   {
    "id": "TC-DG-05",
@@ -175,7 +198,7 @@
     "DG-R03"
    ],
    "file": "tests/test_trace_setup.py",
-   "expected": "The workflow runs on push and pull_request with fetch-depth 0, reads helm-toolbox main with HELM_TOOLBOX_TOKEN, runs the tests and trace.py; its secret step exits 1 without the secret and 0 with it."
+   "expected": "The workflow runs on push and pull_request with fetch-depth 0, reads helm-toolbox main with HELM_TOOLBOX_TOKEN, runs the tests and trace.py with --record of helm-toolbox's private record; its secret step exits 1 without the secret and 0 with it."
   },
   {
    "id": "TC-DG-06",
@@ -194,7 +217,7 @@
     "DG-R07"
    ],
    "file": "tests/test_trace_setup.py",
-   "expected": "At HEAD every gap the trace check reports is UNTRACED in a held file: no ORDER, missing-test, quote or record gap."
+   "expected": "At HEAD every gap the trace check reports (with --record) is UNTRACED in a held file: no ORDER, missing-test, reference or PUBLIC-FULL-TEXT gap."
   }
  ]
 }

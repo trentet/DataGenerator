@@ -1,16 +1,16 @@
 # DataGenerator: specification and trace
 
-Status: requirements, test cases and code, committed in that order. Until the trace check can read his words from the private record (id plus SHA-256), it reports record and quote gaps here, and the CI workflow, the pre-push hook and TC-DG-07 fail. Requirements first, test cases next, code last, each in its own commit, so the order check of the trace tool can prove the order from history.
+Status: requirements, test cases and code, committed in that order. Requirements first, test cases next, code last, each in its own commit, so the order check of the trace tool can prove the order from history.
 
 The trace tool is helm-toolbox `tools/requirements-as-specs/trace/trace.py` (its own spec is `SPEC.md` beside it). Run it on a full clone of this repository:
 
 ```
-python trace.py --repo <this clone> --json out.json
+python -I trace.py --repo <this clone> --record <helm-toolbox>/records/his-messages.jsonl --json out.json
 ```
 
 ## Requirements
 
-Each requirement is one whole sentence of his. This repository is public, so his words are not written here: `spec/trace.json` names each sentence by its source message id and the SHA-256 of the sentence, and each record entry by its id, time, where it is saved (private) and the SHA-256 of his whole message. The trace check reads the text from the private record.
+Each requirement is one whole sentence of his. This repository is public, so his words are not written here: `spec/trace.json` names each sentence by its source message id, its place in that message (`quote_span`, character offsets) and its SHA-256 (`quote_sha256`), and each record entry by its id, time, where it is saved and the SHA-256 of his whole message. The trace check proves them against the private record in helm-toolbox (`records/his-messages.jsonl`, passed with `--record`).
 
 | Id | Source | SHA-256 of his sentence (first 16) |
 |----|----|----|
@@ -25,7 +25,7 @@ Each requirement is one whole sentence of his. This repository is public, so his
 ### My readings (mine, not his words)
 
 - D1 (DG-R03, DG-R04): this repository is one of his repositories, so every code line in it is checked by the trace tool.
-- D2 (DG-R02): `.githooks/pre-push` runs the trace check on every commit being pushed and refuses the push on any gap. It finds the check through `HELM_TRACE_PY` (the path of trace.py in a helm-toolbox clone); when the check cannot be found the push is refused, because a push that skips the check is a push without proof of traceability. Turn it on in a clone with `git config core.hooksPath .githooks`.
+- D2 (DG-R02): `.githooks/pre-push` runs the trace check on every commit being pushed and refuses the push on any gap. It finds the check through `HELM_TRACE_PY` (the path of trace.py in a helm-toolbox clone) and the private record through `HELM_TRACE_RECORD` (default: `records/his-messages.jsonl` in that clone); when either cannot be found the push is refused, because a push that skips the check is a push without proof of traceability. Turn it on in a clone with `git config core.hooksPath .githooks`.
 - D3 (DG-R02, DG-R03): `.github/workflows/trace.yml` runs the tests and the trace check on every push and pull request, on the whole history. helm-toolbox is a private repository, so the workflow reads it with the secret `HELM_TOOLBOX_TOKEN`; without that secret the run fails and says so. It uses helm-toolbox `main`, so the check it runs is never older than the shared one.
 - D4 (DG-R05): `retroactive_until` in the root trace.json is `9a3910b` (master when tracing began). Code last changed at or before it is traced afterwards: it still needs a marker, but is not held to the order check.
 - D5 (DG-R06, DG-R07): requirements, test cases and code are committed in that order; every requirement is named by a test case and every test case by a use case.
@@ -55,7 +55,7 @@ In `tests/test_trace_setup.py`; run with `HELM_TRACE_PY=<helm-toolbox>/tools/req
 | TC-DG-01 | UC-DG-01 | DG-R01, DG-R03, DG-R04 | Files with untraced lines at HEAD are exactly the files in the held table above; every other code file has 0 untraced lines. |
 | TC-DG-02 | UC-DG-02 | DG-R02 | A commit with an untraced code line: the pre-push hook exits non-zero and prints UNTRACED. |
 | TC-DG-03 | UC-DG-03 | DG-R02 | Requirement, test, code in order and traced: the hook exits 0 with TRACE PASS; a branch deletion exits 0. |
-| TC-DG-04 | UC-DG-04 | DG-R02 | HELM_TRACE_PY unset, empty, or not a file: the hook exits non-zero and names HELM_TRACE_PY. |
-| TC-DG-05 | UC-DG-05 | DG-R02, DG-R03 | The workflow runs on push and pull_request with fetch-depth 0, reads helm-toolbox main with HELM_TOOLBOX_TOKEN, runs the tests and trace.py; its secret step exits 1 without the secret and 0 with it. |
+| TC-DG-04 | UC-DG-04 | DG-R02 | HELM_TRACE_PY unset, empty, or not a file, or HELM_TRACE_RECORD not a file: the hook exits non-zero and names the variable. |
+| TC-DG-05 | UC-DG-05 | DG-R02, DG-R03 | The workflow runs on push and pull_request with fetch-depth 0, reads helm-toolbox main with HELM_TOOLBOX_TOKEN, runs the tests and trace.py with --record of helm-toolbox's private record; its secret step exits 1 without the secret and 0 with it. |
 | TC-DG-06 | UC-DG-06 | DG-R05 | retroactive_until is 9a3910b, an ancestor of HEAD, has no trace.json, and is the parent of the first commit adding trace.json. |
-| TC-DG-07 | UC-DG-07 | DG-R06, DG-R07 | At HEAD every gap the trace check reports is UNTRACED in a held file: no ORDER, missing-test, quote or record gap. |
+| TC-DG-07 | UC-DG-07 | DG-R06, DG-R07 | At HEAD every gap the trace check reports (with --record) is UNTRACED in a held file: no ORDER, missing-test, reference or PUBLIC-FULL-TEXT gap. |
