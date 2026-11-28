@@ -1,0 +1,139 @@
+{
+ "record": [
+  {
+   "id": "cmsg_014sRMa7YCd1Su9e2oYFRLuiEnX2jcHqaA9S464N7bmHzA",
+   "at": "2026-11-27T22:42:01Z",
+   "where": "duet:chan_014sRMa7YCd1Su9e2oYFRLui (helm-dev)",
+   "text": "It is unacceptable for any repository that we have anywhere to not have an end to end and complete specification document where every single line of code in the project is directly mapped to a requirement from the specification document itself. It is also unacceptable for there to exist code that is not tied to a specification that is not tied to test cases. So this must be fixed across every repository that we have it is unacceptable for any repository that we have to allow for even code to be committed if there is not direct traceability between the requirement specification and the test cases.",
+   "sha256": "14d578f07957ff307d31302f51ec723f47e558605b27f388d8aeee0b245af25f"
+  },
+  {
+   "id": "cmsg_01NaNcKrc2fAuZ7CC9FRxm2aMJkhEJoPggBQvi664NnP2G",
+   "at": "2026-11-28T07:39:29Z",
+   "where": "duet:chan_01NaNcKrc2fAuZ7CC9FRxm2a (rules)",
+   "text": "I mean, it’s a general concept across every single repository that we have, that it is absolutely unacceptable to ever generate any code ever that does not trace back to a requirement. That means that if there’s a single line of code in an entire code base or an entire repository that does not trace back to a real actual requirement that is traced back to my actual words, if it’s not then I don’t fucking consider it as real, and I will reject it every single time no matter what you give me and also no matter if you’re right in terms of your output, I will still reject you if you do not do this the way that I have express expressive communicate communicated that you do. It is equally important to me that you do a task the way I told you to as that the task you perform and that the output you perform is acceptable. If you give me an acceptable output, but you did not do it the way I asked you to I will reject it every single time.",
+   "sha256": "9f505b37819d4e47e08c8d43818acd72934ccd40ae58a8d4d20a4d6dd67d142c"
+  },
+  {
+   "id": "cmsg_01NaNcKrc2fAuZ7CC9FRxm2aEV5R7tVhbt1YyWPn2TxMWz",
+   "at": "2026-11-28T01:26:29Z",
+   "where": "duet:chan_01NaNcKrc2fAuZ7CC9FRxm2a (rules)",
+   "text": "Another way of expressing that is that all requirements and directives must be treated in the same manner as you would specifications, and that does mean that test case is in such our required to be tied to them in the same exact way because a requirement is literally a specification so therefore, every single fucking thing I say to you must be treated as if it must be Salt with code unless you yourself have to be giving inputs that code cannot do, and in those scenarios, you would still write the code to do everything such that you just pop in parameters or arguments to things with inputs that you have to do and then it does the rest. That’s literally a requirement for every single thing that we do all the time everywhere because then as we go about growing and doing more stuff overtime, we will literally just have tools for basically everything, and we will be able to rely on our own code and less on tokens. We would probably need to have a dedicated repositories specifically for this kind of a thing because even though basically this could be done on almost any type of repository in the sense that it like it could be targeting any type of repository or even any kind of work or even work that doesn’t have a repository, and so therefore I would have to be some kind of generic repository where all the code is scored for this and that it can be basically broken out in a different like name, spaces or categories or whatever the fuck inside the code so that way we can still have organization of whatever everything is for and I think we might already have this. I think it is the toolbox so I think we should probably actually use the toolbox for this. I would also then say that it would become a requirement in a rule that must be programmatically enforced, such that every single directive that has outputs and every single requirement that’s communicated or request even all of the code has to be actually submitted as a commit to a branch, and that has to actually pass tests to validate that the endeavor was actually done correctly. In fact, I would even say that the test cases are required to be written before the actual code and actual output is so then that way the outputs inside are actually validated against test case and then that way it would mean that every single thing that you do for me, I can literally go and look at the code for what you did even if by the way, this is a written in a way that it’s not immediately usable like especially if it’s a task that’s considered a one off task then you can effectively write it in whatever way you need to write it to get the task done and that might not necessarily be the prettiest or the most readable, but it does work and it did execute and it did work and it did produce the output that we know desired, and it meets the requirements so therefore it’s written that way, and then we just basically leave it until we have a later review and it would be critical that these are being marked and organizing in a way that it is like programmatically directly clear what is a cleaned up and reusable set of code and what is just like a one off set of code because we need to identify what is safe to reuse already and what are things that have potential to be analyzed in order to identify candidates for reviews, and therefore that would prompt a justification to converted into an actual reusable set of code. This would also guarantee that we have determinism for Health work is being performed and when we change requirements or things like that, we’re not tweaking the thing at the end we are tweaking the actual process code and then we regenerate in full with the correction. Effectively no work would be allowed to be going into production or even be provided to me in the chat if it’s not passing the test cases for the requirement requirements.",
+   "sha256": "9d84503a034f805856bc7b7e068755aa960f0dd276796a3cc77c9835d28acdbd"
+  },
+  {
+   "id": "HISMSG-239",
+   "at": "Sat 14 Nov 2026 11:15 AM CST",
+   "where": "drive:1i2sKKLDsED3ATd38fZ7I-fu59Z77sfkv#MESSAGE 239",
+   "text": "By the way, there is an expectation that there’s like an actual specification document for any code development that we do for any of these projects so if that’s not been getting done the entire time that we’ve been developing this whole thing then it needs to be retroactively solved.\n\nYou’re absolutely wrong regarding what you can and cannot do in what you just expressed, which tells me you’re not actually loading things properly and you did not reload correctly earlier when you were told to",
+   "sha256": "35ef427fdb745c4af9b0eb0a6f8e1f0caf7230ea1d8b50747ed431af7dfc5e51"
+  },
+  {
+   "id": "HISMSG-243",
+   "at": "Sat 14 Nov 2026 12:41 PM CST",
+   "where": "drive:1i2sKKLDsED3ATd38fZ7I-fu59Z77sfkv#MESSAGE 243",
+   "text": "It’s unacceptable for there to be any any single requirement or specification that does not have test cases associated with it. I would even argue as much as to say that unless an actual legitimate argument can be made that it can be comprehensively tested with only one test, then it’s unacceptable for there to even be only one test. Every single requirement must have extensive testing that covers effectively every use case scenario that you can think of that could actually realistically happen given all of the circumstances and parameters and situations. This is not merely a temporary thing. This is an actual standard that we have to be following because it’s not acceptable just to pass something as having one test and treating that as if it’s meeting the requirement that all requirements must have testing. It doesn’t fucking matter if there’s only one test if the one test doesn’t actually truly test everything that we would need to put to cover based off of what our industry, best practices and strategies and QA methodologies as you would be required to literally actually do research for in order to be able to understand.",
+   "sha256": "f53d01dac832969b23bac933988c30d6a396726b0cd9f9be5090421747178569"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "DG-R01",
+   "source": "cmsg_014sRMa7YCd1Su9e2oYFRLuiEnX2jcHqaA9S464N7bmHzA",
+   "quote": "It is unacceptable for any repository that we have anywhere to not have an end to end and complete specification document where every single line of code in the project is directly mapped to a requirement from the specification document itself.",
+   "same_sentence_in": "helm-toolbox tools/requirements-as-specs/trace/trace.json TR-01"
+  },
+  {
+   "id": "DG-R02",
+   "source": "cmsg_014sRMa7YCd1Su9e2oYFRLuiEnX2jcHqaA9S464N7bmHzA",
+   "quote": "So this must be fixed across every repository that we have it is unacceptable for any repository that we have to allow for even code to be committed if there is not direct traceability between the requirement specification and the test cases.",
+   "same_sentence_in": "helm-toolbox tools/requirements-as-specs/trace/trace.json TR-03"
+  },
+  {
+   "id": "DG-R03",
+   "source": "cmsg_01NaNcKrc2fAuZ7CC9FRxm2aMJkhEJoPggBQvi664NnP2G",
+   "quote": "I mean, it’s a general concept across every single repository that we have, that it is absolutely unacceptable to ever generate any code ever that does not trace back to a requirement.",
+   "same_sentence_in": "helm-toolbox tools/requirements-as-specs/trace/trace.json TR-13"
+  },
+  {
+   "id": "DG-R04",
+   "source": "cmsg_01NaNcKrc2fAuZ7CC9FRxm2aMJkhEJoPggBQvi664NnP2G",
+   "quote": "That means that if there’s a single line of code in an entire code base or an entire repository that does not trace back to a real actual requirement that is traced back to my actual words, if it’s not then I don’t fucking consider it as real, and I will reject it every single time no matter what you give me and also no matter if you’re right in terms of your output, I will still reject you if you do not do this the way that I have express expressive communicate communicated that you do.",
+   "same_sentence_in": "helm-toolbox tools/requirements-as-specs/trace/trace.json TR-07"
+  },
+  {
+   "id": "DG-R05",
+   "source": "HISMSG-239",
+   "quote": "By the way, there is an expectation that there’s like an actual specification document for any code development that we do for any of these projects so if that’s not been getting done the entire time that we’ve been developing this whole thing then it needs to be retroactively solved.",
+   "same_sentence_in": "helm-toolbox tools/requirements-as-specs/trace/trace.json TR-09"
+  },
+  {
+   "id": "DG-R06",
+   "source": "cmsg_01NaNcKrc2fAuZ7CC9FRxm2aEV5R7tVhbt1YyWPn2TxMWz",
+   "quote": "In fact, I would even say that the test cases are required to be written before the actual code and actual output is so then that way the outputs inside are actually validated against test case and then that way it would mean that every single thing that you do for me, I can literally go and look at the code for what you did even if by the way, this is a written in a way that it’s not immediately usable like especially if it’s a task that’s considered a one off task then you can effectively write it in whatever way you need to write it to get the task done and that might not necessarily be the prettiest or the most readable, but it does work and it did execute and it did work and it did produce the output that we know desired, and it meets the requirements so therefore it’s written that way, and then we just basically leave it until we have a later review and it would be critical that these are being marked and organizing in a way that it is like programmatically directly clear what is a cleaned up and reusable set of code and what is just like a one off set of code because we need to identify what is safe to reuse already and what are things that have potential to be analyzed in order to identify candidates for reviews, and therefore that would prompt a justification to converted into an actual reusable set of code.",
+   "same_sentence_in": "helm-toolbox tools/requirements-as-specs/trace/trace.json TR-12"
+  },
+  {
+   "id": "DG-R07",
+   "source": "HISMSG-243",
+   "quote": "It’s unacceptable for there to be any any single requirement or specification that does not have test cases associated with it.",
+   "same_sentence_in": "helm-toolbox tools/requirements-as-specs/trace/trace.json TR-10"
+  }
+ ],
+ "use_cases": [
+  {
+   "id": "UC-DG-01",
+   "requirements": [
+    "DG-R01",
+    "DG-R03",
+    "DG-R04"
+   ],
+   "text": "The trace check runs on this repository: every code line is reported traced or untraced, and SPEC.md names every code file and which of its lines are held for his decision."
+  },
+  {
+   "id": "UC-DG-02",
+   "requirements": [
+    "DG-R02"
+   ],
+   "text": "A push of a commit that fails the trace check is refused by .githooks/pre-push."
+  },
+  {
+   "id": "UC-DG-03",
+   "requirements": [
+    "DG-R02"
+   ],
+   "text": "A push of a commit that passes the trace check goes through."
+  },
+  {
+   "id": "UC-DG-04",
+   "requirements": [
+    "DG-R02"
+   ],
+   "text": "The trace check cannot be found when pushing: the push is refused, not let through."
+  },
+  {
+   "id": "UC-DG-05",
+   "requirements": [
+    "DG-R02",
+    "DG-R03"
+   ],
+   "text": "Every push and pull request on GitHub runs the tests and the trace check over the whole history, and fails when the check cannot be fetched."
+  },
+  {
+   "id": "UC-DG-06",
+   "requirements": [
+    "DG-R05"
+   ],
+   "text": "Code written before tracing began (master at 9a3910b) is traced afterwards: checked for markers, not for order."
+  },
+  {
+   "id": "UC-DG-07",
+   "requirements": [
+    "DG-R06",
+    "DG-R07"
+   ],
+   "text": "Requirements, then test cases, then code, in that order in history; every requirement is named by a test case."
+  }
+ ],
+ "tests": []
+}
