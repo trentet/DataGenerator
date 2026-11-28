@@ -1,6 +1,6 @@
 # DataGenerator: specification and trace
 
-Status: requirements and test cases (no code yet). Requirements first, test cases next, code last, each in its own commit, so the order check of the trace tool can prove the order from history.
+Status: requirements, test cases and code, committed in that order. Requirements first, test cases next, code last, each in its own commit, so the order check of the trace tool can prove the order from history.
 
 The trace tool is helm-toolbox `tools/requirements-as-specs/trace/trace.py` (its own spec is `SPEC.md` beside it). Run it on a full clone of this repository:
 

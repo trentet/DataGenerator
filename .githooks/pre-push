@@ -1,0 +1,26 @@
+#!/bin/sh
+# trace: TC-DG-02, TC-DG-03, TC-DG-04
+# Runs the trace check (helm-toolbox tools/requirements-as-specs/trace/trace.py) at every commit being pushed;
+# a gap stops the push, and so does a missing check (SPEC.md D2).
+# Turn it on in a clone with: git config core.hooksPath .githooks
+# Point it at the check with: HELM_TRACE_PY=<helm-toolbox>/tools/requirements-as-specs/trace/trace.py
+top=$(git rev-parse --show-toplevel) || exit 1
+check=${HELM_TRACE_PY:-}
+if [ -z "$check" ] || [ ! -f "$check" ]; then
+  echo "pre-push: HELM_TRACE_PY does not name the trace check (trace.py in a helm-toolbox clone); push refused." >&2
+  exit 1
+fi
+# trace: TC-DG-02, TC-DG-03
+py=${HELM_TRACE_PYTHON:-}
+if [ -z "$py" ]; then
+  if command -v python3 >/dev/null 2>&1; then py=python3; else py=python; fi
+fi
+status=0
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$local_sha" ] && continue
+  [ "$local_sha" = "$zero" ] && continue
+  echo "trace check at $local_ref $local_sha"
+  "$py" "$check" --repo "$top" --rev "$local_sha" || status=1
+done
+exit $status

@@ -26,7 +26,7 @@ def trace_py():
     path = os.environ.get("HELM_TRACE_PY", "")
     if not path or not Path(path).is_file():
         raise AssertionError("HELM_TRACE_PY must name trace.py in a helm-toolbox clone (got %r)" % path)
-    return path
+    return str(Path(path).resolve())
 
 
 def git(cwd, *args):
