@@ -1,6 +1,6 @@
 # DataGenerator: specification and trace
 
-Status: requirements (this commit has no tests and no code). Requirements first, test cases next, code last, each in its own commit, so the order check of the trace tool can prove the order from history.
+Status: requirements and test cases (no code yet). Requirements first, test cases next, code last, each in its own commit, so the order check of the trace tool can prove the order from history.
 
 The trace tool is helm-toolbox `tools/requirements-as-specs/trace/trace.py` (its own spec is `SPEC.md` beside it). Run it on a full clone of this repository:
 
@@ -45,3 +45,17 @@ Not code for the trace tool (no code extension, no `#!`): README.md, .gitattribu
 ## Use cases
 
 Listed in `spec/trace.json` (`use_cases`), UC-DG-01 to UC-DG-07.
+
+## Test cases
+
+In `tests/test_trace_setup.py`; run with `HELM_TRACE_PY=<helm-toolbox>/tools/requirements-as-specs/trace/trace.py python3 -m unittest discover -s tests -v` on a full clone.
+
+| Id | Use case | Requirements | Expected |
+|----|----|----|----|
+| TC-DG-01 | UC-DG-01 | DG-R01, DG-R03, DG-R04 | Files with untraced lines at HEAD are exactly the files in the held table above; every other code file has 0 untraced lines. |
+| TC-DG-02 | UC-DG-02 | DG-R02 | A commit with an untraced code line: the pre-push hook exits non-zero and prints UNTRACED. |
+| TC-DG-03 | UC-DG-03 | DG-R02 | Requirement, test, code in order and traced: the hook exits 0 with TRACE PASS; a branch deletion exits 0. |
+| TC-DG-04 | UC-DG-04 | DG-R02 | HELM_TRACE_PY unset, empty, or not a file: the hook exits non-zero and names HELM_TRACE_PY. |
+| TC-DG-05 | UC-DG-05 | DG-R02, DG-R03 | The workflow runs on push and pull_request with fetch-depth 0, reads helm-toolbox main with HELM_TOOLBOX_TOKEN, runs the tests and trace.py; its secret step exits 1 without the secret and 0 with it. |
+| TC-DG-06 | UC-DG-06 | DG-R05 | retroactive_until is 9a3910b, an ancestor of HEAD, has no trace.json, and is the parent of the first commit adding trace.json. |
+| TC-DG-07 | UC-DG-07 | DG-R06, DG-R07 | At HEAD every gap the trace check reports is UNTRACED in a held file: no ORDER, missing-test, quote or record gap. |

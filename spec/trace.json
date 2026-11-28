@@ -135,5 +135,73 @@
    "text": "Requirements, then test cases, then code, in that order in history; every requirement is named by a test case."
   }
  ],
- "tests": []
+ "tests": [
+  {
+   "id": "TC-DG-01",
+   "use_case": "UC-DG-01",
+   "requirements": [
+    "DG-R01",
+    "DG-R03",
+    "DG-R04"
+   ],
+   "file": "tests/test_trace_setup.py",
+   "expected": "Files with untraced lines at HEAD are exactly the files in SPEC.md's held table; every other code file has 0 untraced lines."
+  },
+  {
+   "id": "TC-DG-02",
+   "use_case": "UC-DG-02",
+   "requirements": [
+    "DG-R02"
+   ],
+   "file": "tests/test_trace_setup.py",
+   "expected": "A commit with an untraced code line: the pre-push hook exits non-zero and prints UNTRACED."
+  },
+  {
+   "id": "TC-DG-03",
+   "use_case": "UC-DG-03",
+   "requirements": [
+    "DG-R02"
+   ],
+   "file": "tests/test_trace_setup.py",
+   "expected": "Requirement, test, code in order and traced: the hook exits 0 with TRACE PASS; a branch deletion exits 0."
+  },
+  {
+   "id": "TC-DG-04",
+   "use_case": "UC-DG-04",
+   "requirements": [
+    "DG-R02"
+   ],
+   "file": "tests/test_trace_setup.py",
+   "expected": "HELM_TRACE_PY unset, empty, or not a file: the hook exits non-zero and names HELM_TRACE_PY."
+  },
+  {
+   "id": "TC-DG-05",
+   "use_case": "UC-DG-05",
+   "requirements": [
+    "DG-R02",
+    "DG-R03"
+   ],
+   "file": "tests/test_trace_setup.py",
+   "expected": "The workflow runs on push and pull_request with fetch-depth 0, reads helm-toolbox main with HELM_TOOLBOX_TOKEN, runs the tests and trace.py; its secret step exits 1 without the secret and 0 with it."
+  },
+  {
+   "id": "TC-DG-06",
+   "use_case": "UC-DG-06",
+   "requirements": [
+    "DG-R05"
+   ],
+   "file": "tests/test_trace_setup.py",
+   "expected": "retroactive_until is 9a3910b, an ancestor of HEAD, has no trace.json, and is the parent of the first commit adding trace.json."
+  },
+  {
+   "id": "TC-DG-07",
+   "use_case": "UC-DG-07",
+   "requirements": [
+    "DG-R06",
+    "DG-R07"
+   ],
+   "file": "tests/test_trace_setup.py",
+   "expected": "At HEAD every gap the trace check reports is UNTRACED in a held file: no ORDER, missing-test, quote or record gap."
+  }
+ ]
 }
