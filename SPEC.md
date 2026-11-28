@@ -24,7 +24,7 @@ Each requirement is one whole sentence of his. This repository is public, so his
 
 ### My readings (mine, not his words)
 
-- D1 (DG-R03, DG-R04): this repository is one of "every single repository that we have", so every code line in it is checked by the trace tool.
+- D1 (DG-R03, DG-R04): this repository is one of his repositories, so every code line in it is checked by the trace tool.
 - D2 (DG-R02): `.githooks/pre-push` runs the trace check on every commit being pushed and refuses the push on any gap. It finds the check through `HELM_TRACE_PY` (the path of trace.py in a helm-toolbox clone); when the check cannot be found the push is refused, because a push that skips the check is a push without proof of traceability. Turn it on in a clone with `git config core.hooksPath .githooks`.
 - D3 (DG-R02, DG-R03): `.github/workflows/trace.yml` runs the tests and the trace check on every push and pull request, on the whole history. helm-toolbox is a private repository, so the workflow reads it with the secret `HELM_TOOLBOX_TOKEN`; without that secret the run fails and says so. It uses helm-toolbox `main`, so the check it runs is never older than the shared one.
 - D4 (DG-R05): `retroactive_until` in the root trace.json is `9a3910b` (master when tracing began). Code last changed at or before it is traced afterwards: it still needs a marker, but is not held to the order check.
