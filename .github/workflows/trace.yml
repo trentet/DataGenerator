@@ -32,4 +32,4 @@ jobs:
           git -C .helm-toolbox log -1 --format='helm-toolbox %H'
           python3 -m unittest discover -s tests -v
       - name: Trace check
-        run: python3 .helm-toolbox/tools/requirements-as-specs/trace/trace.py --repo . --json trace-result.json
+        run: python3 -I .helm-toolbox/tools/requirements-as-specs/trace/trace.py --repo . --record .helm-toolbox/records/his-messages.jsonl --json trace-result.json

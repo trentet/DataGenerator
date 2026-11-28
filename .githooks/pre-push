@@ -4,10 +4,16 @@
 # a gap stops the push, and so does a missing check (SPEC.md D2).
 # Turn it on in a clone with: git config core.hooksPath .githooks
 # Point it at the check with: HELM_TRACE_PY=<helm-toolbox>/tools/requirements-as-specs/trace/trace.py
+# The private record of his words: HELM_TRACE_RECORD (default <helm-toolbox>/records/his-messages.jsonl)
 top=$(git rev-parse --show-toplevel) || exit 1
 check=${HELM_TRACE_PY:-}
 if [ -z "$check" ] || [ ! -f "$check" ]; then
   echo "pre-push: HELM_TRACE_PY does not name the trace check (trace.py in a helm-toolbox clone); push refused." >&2
+  exit 1
+fi
+record=${HELM_TRACE_RECORD:-$(dirname "$check")/../../../records/his-messages.jsonl}
+if [ ! -f "$record" ]; then
+  echo "pre-push: HELM_TRACE_RECORD does not name the private record of his messages ($record); push refused." >&2
   exit 1
 fi
 # trace: TC-DG-02, TC-DG-03
@@ -21,6 +27,6 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   [ -z "$local_sha" ] && continue
   [ "$local_sha" = "$zero" ] && continue
   echo "trace check at $local_ref $local_sha"
-  "$py" "$check" --repo "$top" --rev "$local_sha" || status=1
+  "$py" -I "$check" --repo "$top" --rev "$local_sha" --record "$record" || status=1
 done
 exit $status
